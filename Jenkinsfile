@@ -1,11 +1,10 @@
 pipeline {
     agent any
 
-        tools {
+    tools {
         jdk 'JDK 25'
         maven 'Maven-3.10'
     }
-
 
     environment {
         IMAGE_NAME = 'rahulcreeder/second-ia'
@@ -26,13 +25,12 @@ pipeline {
         }
 
         stage('SonarQube Analysis') {
-    steps {
-        withSonarQubeEnv('SonarQube') {
-            bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=second-IA'
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=second-IA'
+                }
+            }
         }
-    }
-}
-
 
         stage('Package JAR') {
             steps {
@@ -55,7 +53,7 @@ pipeline {
                 )]) {
                     bat '''
                         @echo off
-                        echo %DOCKER_TOKEN% | docker login -u %DOCKER_USER% --password-stdin
+                        echo %DOCKER_TOKEN%| docker login -u %DOCKER_USER% --password-stdin
                         if errorlevel 1 exit /b 1
                         docker push %IMAGE_NAME%:%IMAGE_TAG%
                         if errorlevel 1 exit /b 1
