@@ -1,10 +1,11 @@
 pipeline {
     agent any
 
-    tools {
-        jdk 'JDK17'
-        maven 'Maven3'
+        tools {
+        jdk 'JDK 25'
+        maven 'Maven-3.10'
     }
+
 
     environment {
         IMAGE_NAME = 'rahulcreeder-/second-ia'
